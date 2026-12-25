@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0d2444">
+<title>بغداد ستيل بروفايل</title>
+<meta name="claude:search" content="نموذج تطبيق كتلوك لبغداد ستيل بروفايل. يتصفح الزبون المنتجات ويتصل أو يراسل بالواتساب. تصميم كحلي وأبيض بواجهة موبايل.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2444;--bg:#fff;--ink:#0d2444;--mute:#5b6b85;--line:#d5dce8;--soft:#eef1f6;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081529;--ink:#eef2f9;--mute:#9fb0cc;--line:#243a5e;--soft:#102340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081529;--ink:#eef2f9;--mute:#9fb0cc;--line:#243a5e;--soft:#102340;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+main{max-width:480px;margin:auto;padding-bottom:96px}
+header{background:var(--navy);color:#fff;padding:28px 20px}
+header h1{margin:0;font-size:2rem;font-weight:900;line-height:1.4}
+header p{margin:0;opacity:.8;direction:ltr;text-align:right}
+.item{display:flex;gap:16px;align-items:center;width:100%;padding:16px 20px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.item b{font-size:1.25rem}
+svg{flex:none;background:var(--soft)}
+.item svg{width:96px;height:96px}
+#detail{padding:0 20px}
+#detail svg{width:100%;height:240px;margin-top:16px}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 4px;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--mute)}
+.back{margin-top:16px;border:1px solid var(--line);background:none;color:inherit;font:700 1rem Cairo,sans-serif;padding:6px 20px;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+nav a{flex:1;text-align:center;padding:12px;font-weight:700;text-decoration:none;border:2px solid var(--navy);background:var(--navy);color:#fff}
+nav a+a{background:#fff;color:var(--navy)}
+.pic{flex:none;background:#fff;object-fit:contain}
+.item .pic{width:96px;height:96px}
+#detail .pic{display:block;width:100%;height:240px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<div style="background:#fff;text-align:center"><img src="logo.png" alt="Profile Steel" style="width:220px;max-width:70%"></div>
+<header><h1>بغداد ستيل بروفايل</h1></header>
+<div id="list"></div>
+<div id="detail" hidden></div>
+</main>
+<nav><a href="tel:07818332266">اتصل بنا</a><a id="wa" href="https://wa.me/9647818332266" target="_blank" rel="noopener">واتساب</a></nav>
+<script>
+const products=[{name:"زاوية ستيل",size:"",length:"",thickness:"",price:""}];
+const art='<img class="pic" src="logo.png" alt="">';
+const list=document.getElementById('list'),detail=document.getElementById('detail'),wa=document.getElementById('wa');
+products.forEach((p,i)=>list.insertAdjacentHTML('beforeend',`<button class="item" data-i="${i}">${art}<b>${p.name}</b></button>`));
+function show(p){
+list.hidden=!!p;detail.hidden=!p;
+wa.href='https://wa.me/9647818332266'+(p?'?text='+encodeURIComponent('أريد أستفسر عن '+p.name):'');
+if(p){const rows=[['القياس',p.size],['الطول',p.length],['السمك',p.thickness],['السعر',p.price]];
+detail.innerHTML=`<button class="back">رجوع</button>${art}<h2>${p.name}</h2><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]||'اسأل عنه'}</td></tr>`).join('')}</table>`;
+detail.querySelector('.back').onclick=()=>show();}
+scrollTo(0,0);
+}
+list.onclick=e=>{const b=e.target.closest('.item');if(b)show(products[b.dataset.i])};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
