@@ -42,12 +42,13 @@ nav a+a{background:#fff;color:var(--navy)}
 <main>
 <div style="background:#fff;text-align:center"><img src="logo.png" alt="Profile Steel" style="width:220px;max-width:70%"></div>
 <header><h1>بغداد ستيل بروفايل</h1></header>
+<section style="padding:20px;line-height:2;font-size:1.1rem"><h2 style="margin:0 0 8px">من نحن</h2><p style="margin:0">بغداد ستيل بروفايل مشروع مختص بزوايا وبروفايلات الستيل. إذا تريد زوايا وبروفايلات فخمة، اتصل بنا أو راسلنا على الواتساب ونجاوبك على القياسات والأسعار.</p><p dir="ltr" style="text-align:right;font-weight:700">07818332266</p></section>
 <div id="list"></div>
 <div id="detail" hidden></div>
 </main>
 <nav><a href="tel:07818332266">اتصل بنا</a><a id="wa" href="https://wa.me/9647818332266" target="_blank" rel="noopener">واتساب</a></nav>
 <script>
-const products=[{name:"زاوية ستيل",size:"",length:"",thickness:"",price:""}];
+const products=[];
 const art='<img class="pic" src="logo.png" alt="">';
 const list=document.getElementById('list'),detail=document.getElementById('detail'),wa=document.getElementById('wa');
 products.forEach((p,i)=>list.insertAdjacentHTML('beforeend',`<button class="item" data-i="${i}">${art}<b>${p.name}</b></button>`));
